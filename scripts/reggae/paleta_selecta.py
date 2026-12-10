@@ -33,6 +33,9 @@ EXT = (".cpp", ".hpp", ".h", ".c", ".svg", ".css", ".html", ".js", ".json")
 # PNG desenhadas na paleta (as fotos de impressora e de calibração têm pixels iguais por acaso e ficam de fora)
 PNG = ("toolbar_background_dark.png",)
 PULAR = ("resources/profiles", "resources/web/include", "deps", "deps_src", "src/imgui", "src/libslic3r")
+# Arquivos de dentro das pastas puladas que levam a paleta: resources/web/include tem bibliotecas,
+# mas o global.css é a folha de cores das telas web (assistente inicial, exportar predefinições, seletor de cor).
+INCLUIR = ("resources/web/include/global.css",)
 
 
 def _hex(m):
@@ -82,6 +85,20 @@ PADROES = [
 ]
 
 
+def _trocar_arquivo(p, total):
+    try:
+        t = open(p, encoding="utf-8", newline="").read()
+    except (UnicodeDecodeError, FileNotFoundError):
+        return
+    novo, n = t, 0
+    for padrao, f in PADROES:
+        novo, k = padrao.subn(f, novo)
+        n += k
+    if novo != t:
+        open(p, "w", encoding="utf-8", newline="").write(novo)
+        total[p] = n
+
+
 def textos():
     total = {}
     for raiz in ("src", "resources"):
@@ -91,20 +108,10 @@ def textos():
                 pastas[:] = []
                 continue
             for nome in nomes:
-                if not nome.lower().endswith(EXT):
-                    continue
-                p = os.path.join(base, nome)
-                try:
-                    t = open(p, encoding="utf-8", newline="").read()
-                except UnicodeDecodeError:
-                    continue
-                novo, n = t, 0
-                for padrao, f in PADROES:
-                    novo, k = padrao.subn(f, novo)
-                    n += k
-                if novo != t:
-                    open(p, "w", encoding="utf-8", newline="").write(novo)
-                    total[p] = n
+                if nome.lower().endswith(EXT):
+                    _trocar_arquivo(os.path.join(base, nome), total)
+    for rel in INCLUIR:
+        _trocar_arquivo(os.path.join(*rel.split("/")), total)
     return total
 
 
