@@ -24,12 +24,12 @@
 
 ## O que é
 
-O Reggae Slicer é o OrcaSlicer 2.5.2 com mudanças pequenas e localizadas. O fatiamento, os perfis e os arquivos são os do OrcaSlicer: um 3MF salvo aqui abre no OrcaSlicer e no Anycubic Slicer Next, e vice-versa. O que muda é a cara do programa e a ligação com o Selecta 3D, o organizador de impressão 3D do mesmo autor.
+O Reggae Slicer é o OrcaSlicer 2.5.3 com mudanças pequenas e localizadas. O fatiamento, os perfis e os arquivos são os do OrcaSlicer: um 3MF salvo aqui abre no OrcaSlicer e no Anycubic Slicer Next, e vice-versa. O que muda é a cara do programa e a ligação com o Selecta 3D, o organizador de impressão 3D do mesmo autor.
 
 | | |
 |---|---|
-| **Base** | OrcaSlicer 2.5.2 (versão interna; aparece no Sobre) |
-| **Versão** | 4.20 (4.20.1.0.0 completa) |
+| **Base** | OrcaSlicer 2.5.3 (versão interna; aparece no Sobre) |
+| **Versão** | 4.20 (4.20.2.0.0 completa) |
 | **Impressora** | Anycubic Kobra X (perfis oficiais que já vêm no OrcaSlicer) |
 | **Sistema** | Windows x64 (só este é compilado) |
 | **Executável** | `reggae-slicer.exe` (compilações antigas: `orca-slicer.exe`) |
@@ -76,7 +76,7 @@ A partir daí o Selecta 3D fatia as peças da fila por linha de comando (com os 
 | `reggae-proximo` | mudanças guardadas para a próxima compilação (não compila sozinho) |
 | `main` | cópia do OrcaSlicer, sem as mudanças do Reggae Slicer |
 
-Para achar as mudanças no código, procure por `Reggae Slicer` nos comentários. A versão mostrada fica em `version.inc` (`REGGAE_VERSION`); a do OrcaSlicer (`SoftFever_VERSION`) não muda, porque vai dentro dos 3MF e dos perfis.
+Para achar as mudanças no código, procure por `Reggae Slicer` nos comentários. A versão mostrada fica em `version.inc` (`REGGAE_VERSION`); a do OrcaSlicer (`SoftFever_VERSION`) fica a do Orca, porque vai dentro dos 3MF e dos perfis.
 
 ## Créditos
 

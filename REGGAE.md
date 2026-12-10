@@ -2,8 +2,8 @@
 
 Fork pessoal do [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) para a Anycubic Kobra X, com a paleta e a ligação ao [Selecta 3D](https://github.com/vicenzobz/selecta-3d) (programa local de fila, estoque e impressões, que antes se chamava Organizador 3D). Licença AGPL-3.0, a mesma do OrcaSlicer. O que o programa é e como usar estão no [README](README.md); aqui ficam as mudanças no código.
 
-- Versão: Reggae Slicer 4.20 (`REGGAE_VERSION` 4.20.1.0.0 em `version.inc`), sobre o OrcaSlicer 2.5.2.
-- Ramo de trabalho: `reggae`, criado a partir da tag `v2.5.2` do OrcaSlicer (`f92a7c0`). O `main` acompanha o OrcaSlicer original.
+- Versão: Reggae Slicer 4.20 (`REGGAE_VERSION` 4.20.2.0.0 em `version.inc`), sobre o OrcaSlicer 2.5.3.
+- Ramo de trabalho: `reggae`, criado a partir da tag `v2.5.2` do OrcaSlicer (`f92a7c0`); a tag `v2.5.3` (`40c0512`) foi mesclada em 2026-12-09. O `main` acompanha o OrcaSlicer original.
 - Compilação: `.github/workflows/reggae_windows.yml` gera só o Windows x64 a cada push no `reggae`; o portátil fica nos artefatos da execução. As versões publicadas ficam em [Releases](https://github.com/vicenzobz/reggae-slicer/releases), com o zip portátil da compilação daquele commit (veja [Publicar uma versão](#publicar-uma-versão)).
 
 ## Mudanças em relação ao OrcaSlicer
@@ -11,7 +11,7 @@ Fork pessoal do [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) para a An
 | Mudança | Onde |
 |---|---|
 | Workflow só de Windows x64 | `.github/workflows/reggae_windows.yml` |
-| Paleta do Selecta 3D: acento ouro `#F0B41C` (no lugar do `#009688`), texto escuro `#1A140C` sobre o ouro, fundos cor de madeira (`#15110C`, `#1E1811`, `#292117`, `#33291C`), textos cor de papel (`#F2E6C9`, `#DDCFAF`, `#A8997B`), musgo `#4D7C2A` e vermelho `#CF2E1F` | `scripts/reggae/paleta.py` (troca o verde-azulado do Orca pela paleta reggae da primeira versão) e `scripts/reggae/paleta_selecta.py` (troca essa paleta pela do Selecta 3D), automáticos em `src/` e `resources/`, + ajustes à mão em `StateColor.cpp`, `BitmapCache.cpp`, `Button.cpp`, `SideButton.cpp`, `SwitchButton.cpp`, `WebViewHostDialog.cpp`, `CalibrationWizardPage.cpp`, `ImGuiWrapper.cpp`, `GLCanvas3D.cpp`, `dark_mode.cpp` e CSS das telas web |
+| Paleta do Selecta 3D: acento ouro `#F0B41C` (no lugar do `#009688`), texto escuro `#1A140C` sobre o ouro, fundos cor de madeira (`#15110C`, `#1E1811`, `#292117`, `#33291C`), textos cor de papel (`#F2E6C9`, `#DDCFAF`, `#A8997B`), musgo `#4D7C2A` e vermelho `#CF2E1F` | `scripts/reggae/paleta.py` (troca o verde-azulado do Orca pela paleta reggae da primeira versão) e `scripts/reggae/paleta_selecta.py` (troca essa paleta pela do Selecta 3D), automáticos em `src/` e `resources/` (o `global.css` das telas web entra pela lista `INCLUIR` do `paleta_selecta.py`), + ajustes à mão em `StateColor.cpp`, `BitmapCache.cpp`, `Button.cpp`, `SideButton.cpp`, `SwitchButton.cpp`, `WebViewHostDialog.cpp`, `CalibrationWizardPage.cpp`, `ImGuiWrapper.cpp`, `GLCanvas3D.cpp`, `dark_mode.cpp` e CSS das telas web |
 | Modo escuro como padrão | `src/libslic3r/AppConfig.cpp` |
 | Logo do arco na mesa da Kobra X (quadrado vazado com os cantos do retângulo da Anycubic, abaixo do símbolo de mesa quente) | `resources/profiles/Anycubic/Anycubic Kobra X_buildplate_texture.svg`, versão do `Anycubic.json` |
 | Abas do alto: fundo `#15110C`, texto cor de papel; aba ativa musgo `#4D7C2A` com texto e ícone brancos | `src/slic3r/GUI/Notebook.cpp` |
@@ -31,7 +31,7 @@ Fork pessoal do [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) para a An
 | Cena 3D no modo escuro com as cores da prévia 3D do Selecta 3D: fundo `#15110C`, mesa `#3E3324`, barra de ferramentas `#33291C`, sem os cinzas azulados do Orca | `GLCanvas3D.cpp`, `3DBed.cpp`, `PartPlate.cpp`, `ImGuiWrapper.cpp`, `resources/images/toolbar_background_dark.png`, `resources/images/plate_*_dark.svg` |
 | Botões Fatiar/Exportar: `SetForegroundColour` não troca mais as cores do texto por estado (a passada do modo escuro punha `#E0E0E0` em todas as janelas e o texto saía claro sobre o ouro) | `src/slic3r/GUI/Widgets/SideButton.cpp` |
 | Exibir > Modo escuro (troca na hora, sem abrir as Preferências) e Exibir > Fundo claro na cena 3D (fundo creme `#E9DFC5` no modo escuro, para peças escuras) | `GUI_App.cpp/.hpp` (`switch_color_mode`), `MainFrame.cpp`, `GLCanvas3D.cpp`, `Preferences.cpp`, `AppConfig.cpp` (`reggae_light_scene_background`), tradução em `localization/i18n/pt_BR` |
-| Versão própria 4.20 (`REGGAE_VERSION`): título da janela, Sobre (com o OrcaSlicer 2.5.2 na linha do build), abertura, versão mostrada pelo programa, propriedades do .exe e nome do zip. `SoftFever_VERSION` 2.5.2 e `SLIC3R_VERSION` continuam nos 3MF, perfis e G-code, para a compatibilidade | `version.inc`, `src/libslic3r/libslic3r_version.h.in`, `AboutDialog.cpp`, `GUI_App.cpp`, `Plater.cpp`, `OrcaSlicer.rc.in`, `.github/workflows/build_orca.yml` |
+| Versão própria 4.20 (`REGGAE_VERSION`): título da janela, Sobre (com a versão do OrcaSlicer na linha do build), abertura, versão mostrada pelo programa, propriedades do .exe e nome do zip. `SoftFever_VERSION` (a do OrcaSlicer) e `SLIC3R_VERSION` continuam nos 3MF, perfis e G-code, para a compatibilidade | `version.inc`, `src/libslic3r/libslic3r_version.h.in`, `AboutDialog.cpp`, `GUI_App.cpp`, `Plater.cpp`, `OrcaSlicer.rc.in`, `.github/workflows/build_orca.yml` |
 | Executável `reggae-slicer.exe` no Windows (até a 4.20 com `orca-slicer.exe`): alvo do CMake, recurso do .exe, abrir nova janela, plugin de rede, instaladores NSIS e MSIX | `CMakeLists.txt`, `src/CMakeLists.txt`, `OrcaSlicer.rc.in`, `src/slic3r/Utils/Process.cpp`, `src/slic3r/Utils/BBLNetworkPlugin.cpp`, `scripts/msix/` |
 | README do Reggae Slicer com a apresentação; o do OrcaSlicer ficou em `README_OrcaSlicer.md` | `README.md`, `README_OrcaSlicer.md`, `reggae-apresentacao/` |
 
@@ -39,11 +39,12 @@ A cor padrão de filamento novo (`#26A69A` em `PresetBundle.cpp`) foi mantida: �
 
 ## Ao puxar uma versão nova do OrcaSlicer
 
-1. Mesclar a tag nova no `reggae`.
+1. Mesclar a tag nova no `reggae` (ou num ramo de teste, compilado pelo **Run workflow** do **Reggae Slicer - Windows**). Na 2.5.3 não houve conflito.
 2. Rodar na raiz, nesta ordem (troca o que vier novo com a cor antiga; os dois últimos procuram o ouro do Selecta 3D, então vêm depois do `paleta_selecta.py`):
    `python3 scripts/reggae/paleta.py`, `python3 scripts/reggae/paleta_selecta.py`, `python3 scripts/reggae/verde_sob_branco.py` e `python3 scripts/reggae/amarelo_no_claro.py`.
-   Conferir com `python3 scripts/reggae/mostruario.py --verificar`.
+   Conferir com `python3 scripts/reggae/mostruario.py --verificar`. Os scripts rodam também no Windows (`python -X utf8 ...`) e não mexem no que já está certo: se mudarem algo fora do que veio do Orca, conferir antes de gravar.
 3. Procurar sobras: `grep -rn -i "009688\|0, 150, 136\|FFD21F\|1D7F3A" src resources/web resources/images`.
+4. Subir `REGGAE_VERSION` (e o `REGGAE_VERSION_RC`) em `version.inc`; o `SoftFever_VERSION` vem do Orca.
 
 ## Publicar uma versão
 
