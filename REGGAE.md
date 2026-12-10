@@ -52,6 +52,9 @@ A cor padrão de filamento novo (`#26A69A` em `PresetBundle.cpp`) foi mantida: �
 2. Criar em Releases um rascunho com a etiqueta nova (ex.: `v4.20`) apontando para o commit compilado.
 3. Rodar à mão o **Reggae Slicer - publicar versão** (`.github/workflows/reggae_publicar.yml`) com o número da execução e a etiqueta: ele anexa ao rascunho o mesmo zip portátil que foi testado, sem compilar de novo. Depois, publicar o rascunho.
 
+O workflow **Publish to WinGet**, que veio do OrcaSlicer e dispara a cada Release publicada, fica desligado neste fork.
+
 | Versão | Commit | Base |
 |---|---|---|
 | 4.20 (4.20.1.0.0) | `edf0378e` | OrcaSlicer 2.5.2 |
+| 4.20.2 (4.20.2.0.0) | `c8e520f1` | OrcaSlicer 2.5.3 |
