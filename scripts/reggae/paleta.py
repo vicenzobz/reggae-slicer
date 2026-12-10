@@ -55,16 +55,20 @@ def trocar_hex(texto, tabela):
 EXT_SRC = (".cpp", ".hpp", ".h", ".c")
 EXT_RES = (".svg", ".css", ".html", ".js", ".json")
 PULAR = ("resources/profiles", "resources/web/include/three", "deps", "deps_src")
+# Cor que é dado de projeto, não da interface: a cor padrão de filamento novo (#26A69A) continua a do Orca (REGGAE.md).
+MANTER = ("src/libslic3r/PresetBundle.cpp",)
 
 def processar(raiz, ext, tabelas, triplas):
     total = {}
     for base, pastas, nomes in os.walk(raiz):
-        rel = os.path.relpath(base, ".")
+        rel = os.path.relpath(base, ".").replace(os.sep, "/")  # no Windows o relpath vem com barra invertida
         if any(rel.startswith(p) for p in PULAR):
             pastas[:] = []
             continue
         for nome in nomes:
             if not nome.lower().endswith(ext):
+                continue
+            if rel + "/" + nome in MANTER:
                 continue
             p = os.path.join(base, nome)
             try:

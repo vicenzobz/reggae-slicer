@@ -519,7 +519,7 @@ public:
             wxFont f = m_font_version;
             f.SetWeight(wxFONTWEIGHT_BOLD);
             dc.SetFont(f);
-            dc.SetTextForeground(m_dark_mode ? wxColour("#F0B41C") : wxColour("#806300"));
+            dc.SetTextForeground(m_dark_mode ? wxColour("#F0B41C") : wxColour("#7D5800"));
             const wxString v  = wxString::FromUTF8(REGGAE_VERSION_SHORT);
             const wxSize   ts = dc.GetTextExtent(v);
             dc.DrawText(v, int(c_sz.GetWidth() * 0.817) - ts.GetWidth(), int(c_sz.GetHeight() * 0.81) - ts.GetHeight() / 2);
